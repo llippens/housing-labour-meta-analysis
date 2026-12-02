@@ -3,9 +3,9 @@
 Louise Devos†, Louis Lippens†, Stijn Baert and Pieter-Paul Verhaeghe  
 † Equal contribution. [OSF project](https://osf.io/76fp9/)
 
-**Expanded manuscript (December 2026).** The supplied aggregate statistics and posterior draws reproduce Figure 1, Tables 2 to 4 and the reported hiring and housing comparisons.
-
 **UGent and IZA working papers (May 2026).** To reproduce Figure 1 as it appears in the working papers, use the [May figure package](https://github.com/llippens/housing-labour-meta-analysis/tree/working-papers-2026-05).
+
+**Expanded manuscript (December 2026).** The supplied aggregate statistics and posterior draws reproduce Figure 1, Tables 2 to 4 and the reported hiring and housing comparisons.
 
 ## Reproduce the exhibits
 
