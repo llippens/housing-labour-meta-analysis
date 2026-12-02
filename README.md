@@ -1,55 +1,18 @@
-# Hiring and housing discrimination
+# Figure 1 in the May 2026 preprints
 
-Replication code for the manuscript figure in:
+Louise Devos†, Louis Lippens†, Stijn Baert and Pieter-Paul Verhaeghe  
+† Equal contribution. [UGent working paper](https://wps-feb.ugent.be/Papers/wp_26_1143_rev.pdf) · [IZA discussion paper](https://docs.iza.org/dp18673.pdf)
 
-> Devos, L.†, Lippens, L.†, Baert, S., & Verhaeghe, P. P. (*forthcoming*).
-> Different market, same treatment? A global comparison of hiring and housing discrimination.
-> OSF: https://osf.io/76fp9
-> †Equal contribution.
+Figure 1 summarises 2,928 treatment–control contrasts. Each row of `draws.csv.gz` gives the mean predicted log positive response ratio for one market, discrimination ground and posterior draw. The two markets share the observed covariate distribution for that ground. The predictions set group effects to zero.
 
----
+Start R in this folder. Install the packages below if needed and run the figure script.
 
-## Repository contents
+```r
+install.packages(c("dplyr", "readr", "ggplot2", "ggdist", "viridisLite",
+                   "scales", "ragg", "systemfonts"))
+source("reproduce_figure.R", encoding = "UTF-8")
+```
 
-| Path | Description |
-|------|-------------|
-| `reproduce_figure.R` | Reproduces the manuscript figure from saved model output |
-| `output/bhma_housing-labour.png` | Pre-generated manuscript figure (PNG) |
-| `output/bhma_housing-labour.tiff` | Pre-generated manuscript figure (TIFF) |
+The script writes `results/bhma_housing-labour.tiff`. Install Atkinson Hyperlegible Next to reproduce the original typography. The historical plotting limits omit density values outside the displayed range. Diamonds and intervals use all draws.
 
----
-
-## How to reproduce
-
-1. Download `bhmra_housing-labour.RDS` from https://osf.io/76fp9/files/82fqk and place it in `output/`
-2. Open `housing-labour-figure.Rproj` in RStudio (or set working directory to repo root)
-3. Run: `source("reproduce_figure.R")`
-
-Output: `output/bhma_housing-labour.png` and `output/bhma_housing-labour.tiff`
-
-All required R packages install automatically via `pak` at the top of the script.
-
----
-
-## Related resources
-
-Original data and full analysis code for each market:
-
-- Rental market: https://osf.io/t7hbe
-- Labour market: https://doi.org/10.17605/OSF.IO/MGC4Y
-
-The combined model output used to generate the figure (`bhmra_housing-labour.RDS`) is available at https://osf.io/76fp9/files/82fqk. It contains a fitted Bayesian hierarchical meta-regression model (Student-t likelihood, `brms`) pooling correspondence audit effect sizes from both the rental and labour market, estimated separately for five discrimination grounds (race/ethnicity, sex/gender, health/disability, sexual orientation, social origin).
-
----
-
-## Software
-
-- **R** ≥ 4.3.0
-- Key packages: `brms`, `marginaleffects`, `ggplot2`, `ggdist`
-- All packages install automatically via the `pak` block at the top of `reproduce_figure.R`
-
----
-
-## License
-
-Code: [MIT License](LICENSE)
+The [April repository](https://github.com/llippens/housing-labour-meta-analysis/tree/c8fe4191e20698dc8cf1b342f90553cb9bde0f3d) holds the original figure. The [OSF project](https://osf.io/76fp9/) identifies the study. Figure code carries the [MIT licence](LICENSE).
